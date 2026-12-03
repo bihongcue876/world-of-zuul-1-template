@@ -15,17 +15,19 @@ import java.util.Scanner;
 public class Parser
 {
     /** 合法命令集合，用于校验命令词。 */
-    private CommandWords commands;
+    private final CommandWords commands;
 
     /** 标准输入读取器，用于读取用户输入的一行文本。 */
-    private Scanner reader;
+    private final Scanner reader;
 
     /**
-     * 创建解析器，初始化命令集合与输入读取器。
+     * 创建解析器。
+     *
+     * @param commands 合法命令集合，由游戏传入。
      */
-    public Parser()
+    public Parser(CommandWords commands)
     {
-        commands = new CommandWords();
+        this.commands = commands;
         reader = new Scanner(System.in);
     }
 

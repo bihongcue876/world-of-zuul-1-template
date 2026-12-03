@@ -1,9 +1,14 @@
 package cn.edu.whut.sept.zuul;
 
+import java.util.Collection;
+import java.util.LinkedHashSet;
+import java.util.Set;
+
 /**
  * 维护游戏支持的合法命令集合。
  *
- * 命令集合以字符串数组保存，用于校验命令词，并可打印全部命令。
+ * 命令集合由游戏初始化时注册的命令处理器键生成，命令词与处理器
+ * 一一对应，命令白名单不再单独维护。
  *
  * @author Michael Kölling and David J. Barnes
  * @author bihongcue876
@@ -11,17 +16,17 @@ package cn.edu.whut.sept.zuul;
  */
 public class CommandWords
 {
-    /** 合法命令词，游戏支持的命令均在此列出。 */
-    private static final String[] validCommands = {
-            "go", "quit", "help"
-    };
+    /** 合法命令词，按注册顺序保存。 */
+    private final Set<String> validCommands;
 
     /**
      * 创建一个命令集合。
+     *
+     * @param commands 合法命令词，来自命令处理器注册表。
      */
-    public CommandWords()
+    public CommandWords(Collection<String> commands)
     {
-        // nothing to do at the moment...
+        validCommands = new LinkedHashSet<>(commands);
     }
 
     /**
@@ -32,11 +37,7 @@ public class CommandWords
      */
     public boolean isCommand(String aString)
     {
-        for(int i = 0; i < validCommands.length; i++) {
-            if(validCommands[i].equals(aString))
-                return true;
-        }
-        return false;
+        return aString != null && validCommands.contains(aString);
     }
 
     /**
@@ -44,7 +45,7 @@ public class CommandWords
      */
     public void showAll()
     {
-        for(String command: validCommands) {
+        for (String command : validCommands) {
             System.out.print(command + "  ");
         }
         System.out.println();
