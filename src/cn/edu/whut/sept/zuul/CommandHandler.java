@@ -14,8 +14,8 @@ public interface CommandHandler
      * 执行命令。
      *
      * @param command 待执行的命令。
-     * @param game    游戏实例，处理器通过它访问当前房间和命令列表。
+     * @param game    游戏上下文，处理器通过它访问当前房间、玩家与世界。
      * @return 如果该命令要求结束游戏则返回 true；否则返回 false。
      */
-    boolean execute(Command command, Game game);
+    boolean execute(Command command, GameContext game);
 }

@@ -22,11 +22,11 @@ public class GoHandler implements CommandHandler
      * 执行 go 命令。
      *
      * @param command 待执行的命令。
-     * @param game    游戏实例。
+     * @param game    游戏上下文。
      * @return 始终返回 false，go 命令不结束游戏。
      */
     @Override
-    public boolean execute(Command command, Game game)
+    public boolean execute(Command command, GameContext game)
     {
         if (!command.hasSecondWord()) {
             System.out.println("Go where?");

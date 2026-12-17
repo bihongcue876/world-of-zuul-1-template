@@ -16,7 +16,7 @@ import java.util.Map;
  * @author  Michael Kölling and David J. Barnes
  * @version 1.0
  */
-public class Game
+public class Game implements GameContext
 {
     /** 初始负重上限，单位为克。 */
     private static final int INITIAL_MAX_WEIGHT = 1000;
