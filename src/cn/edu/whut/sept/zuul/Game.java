@@ -72,6 +72,9 @@ public class Game implements GameContext
         boolean finished = false;
         while (! finished) {
             Command command = parser.getCommand();
+            if (command == null) {
+                break;
+            }
             finished = processCommand(command);
         }
         System.out.println("Thank you for playing.  Good bye.");
