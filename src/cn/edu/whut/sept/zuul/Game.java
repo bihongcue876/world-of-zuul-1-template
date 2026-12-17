@@ -53,6 +53,7 @@ public class Game implements GameContext
         handlers.put("take", new TakeHandler());
         handlers.put("drop", new DropHandler());
         handlers.put("items", new ItemsHandler());
+        handlers.put("eat", new EatHandler());
         parser = new Parser(new CommandWords(handlers.keySet()));
     }
 

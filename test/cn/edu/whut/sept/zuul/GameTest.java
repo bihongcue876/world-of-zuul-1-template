@@ -50,7 +50,7 @@ class GameTest
 
         String output = TestSupport.capture(game::showCommands);
 
-        assertEquals("go quit help look take drop items", output.strip().replaceAll("\\s+", " "));
+        assertEquals("go quit help look take drop items eat", output.strip().replaceAll("\\s+", " "));
     }
 
     /**
