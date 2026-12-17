@@ -49,6 +49,10 @@ public class Game implements GameContext
         handlers.put("go", new GoHandler());
         handlers.put("quit", new QuitHandler());
         handlers.put("help", new HelpHandler());
+        handlers.put("look", new LookHandler());
+        handlers.put("take", new TakeHandler());
+        handlers.put("drop", new DropHandler());
+        handlers.put("items", new ItemsHandler());
         parser = new Parser(new CommandWords(handlers.keySet()));
     }
 
