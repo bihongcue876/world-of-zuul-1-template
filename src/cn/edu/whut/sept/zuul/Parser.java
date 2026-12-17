@@ -37,7 +37,7 @@ public class Parser
      * 输入中的第一个词作为命令词，第二个词作为命令参数。
      * 命令词不在合法命令集合中时，生成的命令无效。
      *
-     * @return 解析得到的命令对象。
+     * @return 解析得到的命令对象。输入流结束时返回 null，空行仍生成无效命令。
      */
     public Command getCommand()
     {
@@ -47,6 +47,9 @@ public class Parser
 
         System.out.print("> ");
 
+        if (!reader.hasNextLine()) {
+            return null;
+        }
         inputLine = reader.nextLine();
 
         Scanner tokenizer = new Scanner(inputLine);

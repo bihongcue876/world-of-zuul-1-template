@@ -21,11 +21,11 @@ public class QuitHandler implements CommandHandler
      * 执行 quit 命令。
      *
      * @param command 待执行的命令。
-     * @param game    游戏实例。
+     * @param game    游戏上下文。
      * @return 命令不带参数时返回 true，表示结束游戏；否则返回 false。
      */
     @Override
-    public boolean execute(Command command, Game game)
+    public boolean execute(Command command, GameContext game)
     {
         if (command.hasSecondWord()) {
             System.out.println("Quit what?");

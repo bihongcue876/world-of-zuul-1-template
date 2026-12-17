@@ -16,13 +16,22 @@ import java.util.Map;
  * @author  Michael Kölling and David J. Barnes
  * @version 1.0
  */
-public class Game
+public class Game implements GameContext
 {
+    /** 初始负重上限，单位为克。 */
+    private static final int INITIAL_MAX_WEIGHT = 1000;
+
     /** 解析用户输入，生成命令对象。 */
     private Parser parser;
 
     /** 玩家当前所在的房间。 */
     private Room currentRoom;
+
+    /** 游戏世界的构建器，提供房间查询与物品原型。 */
+    private WorldBuilder world;
+
+    /** 玩家对象，承载背包与负重上限。 */
+    private Player player;
 
     /** 命令处理器的注册表，键为命令词，值为对应的处理器。 */
     private final Map<String, CommandHandler> handlers;
@@ -32,43 +41,22 @@ public class Game
      */
     public Game()
     {
-        createRooms();
+        world = new WorldBuilder();
+        currentRoom = world.getRoom("outside");
+        player = new Player("student", INITIAL_MAX_WEIGHT);
+
         handlers = new LinkedHashMap<>();
         handlers.put("go", new GoHandler());
         handlers.put("quit", new QuitHandler());
         handlers.put("help", new HelpHandler());
+        handlers.put("look", new LookHandler());
+        handlers.put("take", new TakeHandler());
+        handlers.put("drop", new DropHandler());
+        handlers.put("items", new ItemsHandler());
+        handlers.put("eat", new EatHandler());
+        handlers.put("save", new SaveHandler());
+        handlers.put("load", new LoadHandler());
         parser = new Parser(new CommandWords(handlers.keySet()));
-    }
-
-    /**
-     * 创建所有房间对象并连接其出口用以构建迷宫.
-     */
-    private void createRooms()
-    {
-        Room outside, theater, pub, lab, office;
-
-        // create the rooms
-        outside = new Room("outside the main entrance of the university");
-        theater = new Room("in a lecture theater");
-        pub = new Room("in the campus pub");
-        lab = new Room("in a computing lab");
-        office = new Room("in the computing admin office");
-
-        // initialise room exits
-        outside.setExit("east", theater);
-        outside.setExit("south", lab);
-        outside.setExit("west", pub);
-
-        theater.setExit("west", outside);
-
-        pub.setExit("east", outside);
-
-        lab.setExit("north", outside);
-        lab.setExit("east", office);
-
-        office.setExit("west", lab);
-
-        currentRoom = outside;  // start game outside
     }
 
     /**
@@ -84,6 +72,9 @@ public class Game
         boolean finished = false;
         while (! finished) {
             Command command = parser.getCommand();
+            if (command == null) {
+                break;
+            }
             finished = processCommand(command);
         }
         System.out.println("Thank you for playing.  Good bye.");
@@ -116,6 +107,8 @@ public class Game
 
         CommandHandler handler = handlers.get(command.getCommandWord());
         if (handler == null) {
+            // 命令表由 handlers.keySet() 构造，解析器不会产出未注册的命令词，
+            // 此分支正常流程不可达，保留作为注册表与解析器失配时的防御。
             System.out.println("I don't know what you mean...");
             return false;
         }
@@ -140,6 +133,26 @@ public class Game
     public void moveTo(Room room)
     {
         currentRoom = room;
+    }
+
+    /**
+     * 获取玩家对象.
+     *
+     * @return 玩家对象，处理器通过它访问背包与负重上限.
+     */
+    public Player getPlayer()
+    {
+        return player;
+    }
+
+    /**
+     * 获取世界构建器.
+     *
+     * @return 世界构建器，读档时通过它查询房间与重建物品.
+     */
+    public WorldBuilder getWorld()
+    {
+        return world;
     }
 
     /**
