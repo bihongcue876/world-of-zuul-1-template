@@ -33,7 +33,7 @@ class GameTest
     void moveToChangesCurrentRoom()
     {
         Game game = new Game();
-        Room theater = new Room("in a lecture theater");
+        Room theater = new Room("theater", "in a lecture theater");
 
         game.moveTo(theater);
 
@@ -41,7 +41,7 @@ class GameTest
     }
 
     /**
-     * 命令列表包含已注册的命令。
+     * 命令列表按注册顺序列出全部命令。
      */
     @Test
     void showsRegisteredCommands()
@@ -50,9 +50,7 @@ class GameTest
 
         String output = TestSupport.capture(game::showCommands);
 
-        assertTrue(output.contains("go"));
-        assertTrue(output.contains("quit"));
-        assertTrue(output.contains("help"));
+        assertEquals("go quit help", output.strip().replaceAll("\\s+", " "));
     }
 
     /**
@@ -63,7 +61,7 @@ class GameTest
     {
         Game game = new Game();
 
-        String output = TestSupport.capture(() -> game.processCommand(new Command(null, null)));
+        String output = TestSupport.capture(() -> assertFalse(game.processCommand(new Command(null, null))));
 
         assertTrue(output.contains("I don't know what you mean..."));
     }

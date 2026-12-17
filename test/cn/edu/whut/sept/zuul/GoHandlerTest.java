@@ -35,11 +35,13 @@ class GoHandlerTest
     void printsMessageWhenExitMissing()
     {
         Game game = new Game();
+        Room theater = game.getWorld().getRoom("theater");
+        game.moveTo(theater);
 
         String output = TestSupport.capture(() -> new GoHandler().execute(new Command("go", "north"), game));
 
         assertTrue(output.contains("There is no door!"));
-        assertEquals("outside the main entrance of the university", game.getCurrentRoom().getShortDescription());
+        assertEquals("in a lecture theater", game.getCurrentRoom().getShortDescription());
     }
 
     /**
